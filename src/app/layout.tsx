@@ -1,0 +1,43 @@
+import type { Metadata } from "next";
+import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import "./globals.css";
+import { CartProvider } from "@/context/CartContext";
+import { ToastProvider } from "@/context/ToastContext";
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-playfair",
+  display: "swap",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Dhanti Masala - Authentic Homemade Flavours from Karnataka",
+  description: "Experience the rich traditional taste of Bangalore-style Rasam Powder and nutritious Ragi Hurihittu. Handmade weekly in small batches with love, 100% pure.",
+  icons: {
+    icon: "/favicon.ico",
+  }
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" className={`${playfair.variable} ${jakarta.variable}`}>
+      <body cz-shortcut-listen="true">
+        <CartProvider>
+          <ToastProvider>
+            {children}
+          </ToastProvider>
+        </CartProvider>
+      </body>
+    </html>
+  );
+}
